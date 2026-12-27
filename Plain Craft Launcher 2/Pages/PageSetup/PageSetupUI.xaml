@@ -10,6 +10,16 @@
     PanScroll="{Binding ElementName=PanBack}">
     <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
         <StackPanel x:Name="PanMain" Margin="25,10">
+            <local:MyCard x:Name="CardFeedback" Margin="0,15,0,0" Title="意见反馈">
+                <StackPanel Margin="25,40,25,15">
+                    <TextBlock TextWrapping="Wrap" Opacity="0.9" Text="使用中遇到问题、Bug 或有改进建议？欢迎通过邮件反馈，我们会尽快处理。" />
+                    <TextBlock x:Name="LabFeedbackEmail" Text="w18681823915@outlook.com" FontSize="16" FontWeight="Bold" Margin="0,8,0,10" />
+                    <StackPanel Orientation="Horizontal">
+                        <local:MyButton x:Name="BtnFeedbackMail" Text="发送邮件" ColorType="Highlight" Height="30" Padding="14,0" Click="BtnFeedbackMail_Click" />
+                        <local:MyButton x:Name="BtnFeedbackCopy" Text="复制邮箱" ColorType="Normal" Height="30" Padding="14,0" Margin="8,0,0,0" Click="BtnFeedbackCopy_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </local:MyCard>
             <local:MyCard Margin="0,15" Title="{DynamicResource Setup.Ui.Basic.Title}" x:Name="CardLauncher">
                 <Grid Margin="25,40,25,10">
                     <StackPanel>
