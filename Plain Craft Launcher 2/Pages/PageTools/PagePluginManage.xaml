@@ -1,0 +1,35 @@
+<local:MyPageRight
+    x:Class="PCL.PagePluginManage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PCL"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    mc:Ignorable="d"
+    d:DesignHeight="450" d:DesignWidth="800"
+    PanScroll="{Binding ElementName=PanBack}">
+    <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
+        <StackPanel Margin="25,25,25,10">
+            <local:MyCard Title="插件管理" Margin="0,0,0,15">
+                <StackPanel Margin="20,38,20,18">
+                    <TextBlock TextWrapping="Wrap" Opacity="0.85"
+                               Text="将实现 PCL.IPclPlugin 接口的 DLL 插件放入 PCL\Plugins 目录（或点击「导入插件」），启动器启动后会自动加载已启用的插件。点击下方插件条目可切换启用/禁用，立即生效。插件以与启动器相同的权限运行，请只导入来源可信的插件。" />
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <local:MyButton x:Name="BtnImport" Text="导入插件 (.dll)" ColorType="Highlight" MinWidth="150"
+                                        Click="BtnImport_Click" />
+                        <local:MyButton x:Name="BtnOpenDir" Text="打开插件文件夹" ColorType="Normal" MinWidth="140"
+                                        Margin="10,0,0,0" Click="BtnOpenDir_Click" />
+                        <local:MyButton x:Name="BtnReload" Text="重新加载全部插件" ColorType="Normal" MinWidth="150"
+                                        Margin="10,0,0,0" Click="BtnReload_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="LabStatus" TextWrapping="Wrap" Margin="0,14,0,0" Opacity="0.9" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,12,0,0" Opacity="0.65" FontSize="12"
+                               Text="插件开发：新建 .NET 10 类库，引用启动器程序集，实现 IPclPlugin（Name / Version / Author / Description / OnLoad / OnUnload），编译为 DLL 后放入 PCL\Plugins 即可。完整示例源码见 PCL\Plugins\示例插件源码 文件夹。" />
+                </StackPanel>
+            </local:MyCard>
+            <local:MyCard Title="已安装插件" Margin="0,0,0,10">
+                <StackPanel x:Name="PanList" Margin="18,36,18,16" />
+            </local:MyCard>
+        </StackPanel>
+    </local:MyScrollViewer>
+</local:MyPageRight>
