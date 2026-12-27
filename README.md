@@ -15,7 +15,7 @@
 
 前往 [Releases](../../releases/latest) 下载：
 
-- `PCL2_CE_液态玻璃改版_便携版.zip`：解压后双击 `PCL2_CE_Release_x64.exe` 即可使用（与原版发布包相同的便携结构）
+- `PCL2_CE.zip`：解压后得到 `PCL2_CE` 文件夹，双击 `PCL2_CE_Release_x64.exe` 即可使用（与原版发布包相同的便携结构）
 
 详细说明见 [改版使用说明.md](改版使用说明.md)，截图见 [docs/screenshots](docs/screenshots)。
 
