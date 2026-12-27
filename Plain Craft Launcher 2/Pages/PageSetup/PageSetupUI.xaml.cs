@@ -24,13 +24,13 @@ public partial class PageSetupUI
 
     private const string FeedbackEmail = "w18681823915@outlook.com";
 
-    private void BtnFeedbackCopy_Click(object sender, RoutedEventArgs e)
+    private void BtnFeedbackCopy_Click(object sender, MouseButtonEventArgs e)
     {
         ModBase.ClipboardSet(FeedbackEmail);
         HintService.Hint("反馈邮箱已复制：" + FeedbackEmail, HintType.Success);
     }
 
-    private void BtnFeedbackMail_Click(object sender, RoutedEventArgs e)
+    private void BtnFeedbackMail_Click(object sender, MouseButtonEventArgs e)
     {
         try
         {
