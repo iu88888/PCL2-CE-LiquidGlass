@@ -191,6 +191,9 @@ public partial class FormMain
                     if (dbgPage == "translate") PageChange(PageType.ModTranslate);
                     else if (dbgPage == "plugins") PageChange(PageType.PluginManage);
                     else if (dbgPage == "ui") PageChange(PageType.Setup, PageSubType.SetupUI);
+                    else if (dbgPage == "feedback") PageChange(PageType.Setup, PageSubType.SetupFeedback);
+                    else if (dbgPage == "update") PageChange(PageType.Setup, PageSubType.SetupUpdate);
+                    else if (dbgPage == "language") PageChange(PageType.Setup, PageSubType.SetupLauncherLanguage);
                     else if (dbgPage == "link") PageChange(PageType.Tools, PageSubType.ToolsGameLink);
                 }
                 catch (Exception ex) { ModBase.Log(ex, "[Debug] 自动切换页面失败"); }

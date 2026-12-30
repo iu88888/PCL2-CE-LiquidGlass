@@ -1,16 +1,28 @@
-﻿using System.Windows;
+﻿using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using PCL.Core.App;
 using PCL.Core.Utils;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils.OS;
+using PCL.Network;
 
 namespace PCL;
 
 public partial class PageSetupUpdate
 {
     public VersionDataModel updateInfo;
+
+    // 更新检查来源：本改版自己的 GitHub 仓库
+    private const string PotatoRepo = "iu88888/PCL2-CE-LiquidGlass";
+    private const string PotatoReleasesUrl = "https://github.com/iu88888/PCL2-CE-LiquidGlass/releases";
+    private const string PotatoLatestApi = "https://api.github.com/repos/iu88888/PCL2-CE-LiquidGlass/releases/latest";
+    // 当前构建对应的 Release 标签；发布新版本时同步更新
+    private const string PotatoCurrentTag = "v1.0.3";
+    private string potatoReleaseUrl = PotatoReleasesUrl;
+    private string potatoReleaseBody = "";
 
     public PageSetupUpdate()
     {
@@ -21,34 +33,82 @@ public partial class PageSetupUpdate
     private void Init()
     {
         ModAnimation.AniControlEnabled += 1;
-        TextMirrorCDK.Password = Config.Update.MirrorChyanKey;
-
         ComboSystemUpdateChannel.SelectedIndex = (int)Config.Update.UpdateChannel;
         ComboSystemUpdateMode.SelectedIndex = (int)Config.Update.UpdateMode;
-
-        TextCurrentVersion.Text = "PCL CE " + VersionNameFormat(ModBase.versionBaseName);
+        TextCurrentVersion.Text = "Potato Craft Launcher " + VersionNameFormat(ModBase.versionBaseName);
         ModAnimation.AniControlEnabled -= 1;
         CheckUpdate();
     }
 
-    private async Task<UpdateStatus> IsLatestAsync()
+    private static int[] ParseTagNumbers(string tag)
     {
+        var result = new[] { 0, 0, 0 };
+        if (string.IsNullOrWhiteSpace(tag)) return result;
+        var match = Regex.Match(tag, @"\d+(\.\d+)*");
+        if (!match.Success) return result;
+        var parts = match.Value.Split('.');
+        for (var i = 0; i < 3 && i < parts.Length; i++)
+            int.TryParse(parts[i], out result[i]);
+        return result;
+    }
+
+    private static int CompareTags(string a, string b)
+    {
+        var x = ParseTagNumbers(a);
+        var y = ParseTagNumbers(b);
+        for (var i = 0; i < 3; i++)
+        {
+            if (x[i] != y[i]) return x[i].CompareTo(y[i]);
+        }
+        return 0;
+    }
+
+    public async void CheckUpdate()
+    {
+        ModBase.Log("[Update] 开始检查更新，来源 GitHub 仓库: " + PotatoRepo);
+        CardUpdate.Visibility = Visibility.Collapsed;
+        CardCheck.Visibility = Visibility.Visible;
+        TextCurrentDesc.Text = Lang.Text("Setup.Update.Checking");
+        BtnCheckAgain.IsEnabled = false;
         try
         {
-            // 修复：使用 dynamic 绕过命名空间重名导致的编译期类型冲突，
-            // 或者你可以尝试替换为 PCL.Core.App.SemVer.Parse(ModBase.versionBaseName)
-            if (await UpdateManager.remoteServer.IsLatestAsync(
-                    UpdateManager.IsCurrentVersionBeta ? UpdateChannel.beta : UpdateChannel.stable,
-                    SystemInfo.IsArm64System ? UpdateArch.arm64 : UpdateArch.x64,
-                    SemVer.Parse(ModBase.versionBaseName),
-                    ModBase.versionCode))
-            {
-                ModBase.Log("[Update] 已是最新版本");
-                return UpdateStatus.Latest;
-            }
+            var release = await Task.Run(() =>
+                Requester.FetchJson(PotatoLatestApi, new RequestParam
+                {
+                    Retries = 2,
+                    UseBrowserUserAgent = true,
+                    Timeout = 15000
+                }) as JsonObject);
+            if (release is null)
+                throw new Exception("GitHub Release 数据为空");
 
-            ModBase.Log("[Update] 有可用的新版本");
-            return UpdateStatus.Available;
+            var tag = release["tag_name"]?.ToString() ?? "";
+            var name = release["name"]?.ToString();
+            if (string.IsNullOrWhiteSpace(name)) name = tag;
+            var body = release["body"]?.ToString() ?? "";
+            var htmlUrl = release["html_url"]?.ToString();
+            potatoReleaseUrl = string.IsNullOrWhiteSpace(htmlUrl) ? PotatoReleasesUrl : htmlUrl;
+            potatoReleaseBody = body;
+
+            if (CompareTags(tag, PotatoCurrentTag) > 0)
+            {
+                ModBase.Log($"[Update] GitHub 仓库发现新版本: {tag}（当前 {PotatoCurrentTag}）");
+                var displayTag = tag.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? tag[1..] : tag;
+                TextUpdateName.Text = "Potato Craft Launcher " + displayTag;
+                TextUpdateDesc.Text = "by iu88888 · GitHub Release";
+                TextChangelog.Text = string.IsNullOrWhiteSpace(body) ? name : body;
+                BtnUpdate.Text = "前往下载";
+                BtnUpdate.IsEnabled = true;
+                CardUpdate.Visibility = Visibility.Visible;
+                CardCheck.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                ModBase.Log($"[Update] 已是最新版本（GitHub 最新: {tag}，当前: {PotatoCurrentTag}）");
+                CardUpdate.Visibility = Visibility.Collapsed;
+                CardCheck.Visibility = Visibility.Visible;
+                TextCurrentDesc.Text = Lang.Text("Setup.Update.Latest");
+            }
         }
         catch (Exception ex)
         {
@@ -57,94 +117,13 @@ public partial class PageSetupUpdate
                 Lang.Text("Setup.Update.Error.NetworkFailed"),
                 ModBase.LogLevel.Hint,
                 userSummary: Lang.Text("Setup.Update.Error.NetworkFailed"));
-            return UpdateStatus.Error;
+            CardUpdate.Visibility = Visibility.Collapsed;
+            CardCheck.Visibility = Visibility.Visible;
+            TextCurrentDesc.Text = Lang.Text("Setup.Update.CheckFailed");
         }
-    }
-
-    public async void CheckUpdate()
-    {
-        ModBase.Log("[Update] 开始检查更新");
-        CardUpdate.Visibility = Visibility.Collapsed;
-        CardCheck.Visibility = Visibility.Visible;
-        TextCurrentDesc.Text = Lang.Text("Setup.Update.Checking");
-        BtnCheckAgain.IsEnabled = false;
-        switch (await IsLatestAsync())
+        finally
         {
-            case UpdateStatus.Available:
-            {
-                Exception checkUpdateEx = null;
-                try
-                {
-                    updateInfo = UpdateManager.remoteServer.GetLatestVersion(
-                        UpdateManager.IsCurrentVersionBeta
-                            ? UpdateChannel.beta
-                            : UpdateChannel.stable, SystemInfo.IsArm64System ? UpdateArch.arm64 : UpdateArch.x64);
-                    TextUpdateName.Text = "PCL CE " + VersionNameFormat(updateInfo.VersionName);
-                    var summary = updateInfo.Changelog.Between("<summary>", "</summary>");
-                    if (!updateInfo.Changelog.Contains("<summary>") || string.IsNullOrWhiteSpace(summary.Trim()))
-                        TextChangelog.Text = Lang.Text("Setup.Update.Changelog.Empty");
-                    else
-                        TextChangelog.Text = summary;
-                }
-                catch (Exception ex)
-                {
-                    checkUpdateEx = ex;
-                }
-
-                BtnCheckAgain.IsEnabled = true;
-                if (updateInfo is null)
-                {
-                    TextCurrentDesc.Text = Lang.Text("Setup.Update.CheckFailed");
-                    if (checkUpdateEx is not null)
-                        ModBase.Log(
-                            checkUpdateEx,
-                            "[Update] 检查更新失败",
-                            ModBase.LogLevel.Msgbox,
-                            userSummary: Lang.Text("Update.Check.Failed"));
-                    else
-                        ModBase.Log(
-                            "[Update] 检查更新失败",
-                            ModBase.LogLevel.Msgbox,
-                            userSummary: Lang.Text("Update.Check.Failed"));
-                    return;
-                }
-
-                if (UpdateManager.updateLoader is not null && UpdateManager.updateLoader.State == ModBase.LoadState.Loading)
-                {
-                    BtnUpdate_Timer();
-                    BtnUpdate.IsEnabled = false;
-                }
-                else if (UpdateManager.isUpdateWaitingRestart)
-                {
-                    BtnUpdate.Text = Lang.Text("Setup.Update.RestartInstall");
-                    BtnUpdate.IsEnabled = true;
-                }
-                else
-                {
-                    BtnUpdate.Text = Lang.Text("Setup.Update.Install");
-                    BtnUpdate.IsEnabled = true;
-                }
-
-                CardUpdate.Visibility = Visibility.Visible;
-                CardCheck.Visibility = Visibility.Collapsed;
-                break;
-            }
-            case UpdateStatus.Latest:
-            {
-                CardUpdate.Visibility = Visibility.Collapsed;
-                CardCheck.Visibility = Visibility.Visible;
-                BtnCheckAgain.IsEnabled = true;
-                TextCurrentDesc.Text = Lang.Text("Setup.Update.Latest");
-                break;
-            }
-            case UpdateStatus.Error:
-            {
-                CardUpdate.Visibility = Visibility.Collapsed;
-                CardCheck.Visibility = Visibility.Visible;
-                BtnCheckAgain.IsEnabled = true;
-                TextCurrentDesc.Text = Lang.Text("Setup.Update.CheckFailed");
-                break;
-            }
+            BtnCheckAgain.IsEnabled = true;
         }
     }
 
@@ -159,17 +138,16 @@ public partial class PageSetupUpdate
 
     private void BtnUpdate_Click(object sender, MouseButtonEventArgs e)
     {
-        if (UpdateManager.isUpdateWaitingRestart) UpdateManager.UpdateRestart(true);
-        // 开始更新流程
-        UpdateManager.UpdateStart(UpdateEnums.UpdateType.UpdateNow);
+        // 前往本改版 GitHub 仓库的最新 Release 下载更新
+        ModBase.OpenWebsite(potatoReleaseUrl);
     }
 
     private void BtnChangelogDetail_Click(object sender, EventArgs e)
     {
-        if (updateInfo is null)
-            ModMain.MyMsgBox(Lang.Text("Setup.Update.Changelog.Unavailable"), Lang.Text("Setup.Update.Changelog.Title"));
+        if (string.IsNullOrWhiteSpace(potatoReleaseBody))
+            ModBase.OpenWebsite(potatoReleaseUrl);
         else
-            ModMain.MyMsgBoxMarkdown(updateInfo.Changelog, Lang.Text("Setup.Update.Changelog.Title"));
+            ModMain.MyMsgBoxMarkdown(potatoReleaseBody, Lang.Text("Setup.Update.Changelog.Title"));
     }
 
     private void ComboSystemUpdateMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -244,19 +222,9 @@ public partial class PageSetupUpdate
         }
     }
 
-    private void TextMirrorCDK_PasswordChanged(object sender, EventArgs e)
-    {
-        Config.Update.MirrorChyanKey = TextMirrorCDK.Password;
-    }
-
-    private void BtnGetMirrorCDK_Click(object sender, MouseButtonEventArgs e)
-    {
-        ModBase.OpenWebsite("https://mirrorchyan.com/");
-    }
-
     private void BtnChangelog_Click(object sender, MouseButtonEventArgs e)
     {
-        ModBase.OpenWebsite("https://github.com/PCL-Community/PCL2-CE/releases/v" + ModBase.versionBaseName);
+        ModBase.OpenWebsite(potatoReleaseUrl);
     }
 
     public string VersionNameFormat(string str)

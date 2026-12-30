@@ -1,7 +1,9 @@
-# PCL2 CE 液态玻璃改版
+# Potato Craft Launcher（PCL2 CE 2.15.1 液态玻璃改版）
 
-> 基于 [PCL Community Edition (PCL-CE)](https://github.com/PCL-Community/PCL-CE) 2.15.1 源码的二次开发改版，保留原版全部功能，新增以下特性（全部在程序本体源码级实现，不依赖外部工具）：
+> 基于 [PCL Community Edition (PCL-CE)](https://github.com/PCL-Community/PCL-CE) 2.15.1 源码的二次开发改版，已更名为 **Potato Craft Launcher**，使用像素土豆图标，保留原版全部功能，新增以下特性（全部在程序本体源码级实现，不依赖外部工具）：
 
+- **Potato Craft Launcher 品牌**：窗口标题、关于页、程序元数据与任务栏名称改为 Potato Craft Launcher，图标替换为像素风土豆；顶部移除 CE 徽标与「CE」字样
+- **更新源改为本仓库**：设置 → 软件更新 的「检查更新」改为查询 `iu88888/PCL2-CE-LiquidGlass` 的 GitHub Release，并在页面显示土豆图标与 Potato Craft Launcher 版本信息；不再被上游 PCL-CE 自动更新覆盖
 - **模组自动汉化**：扫描整合包内缺失中文的模组（`en_us`→`zh_cn`），支持本地汉化包补齐、Google 批量 + MyMemory 并发机翻、翻译缓存、一键导出汉化资源包并写入 `options.txt`
 - **液态玻璃**：完整窗口级亚克力模糊（DWM + 窗口级背景模糊），支持主题色同色系着色；`PCL\glass.json` 可配置，设置→个性化顶部提供液态玻璃卡片（3 开关 + 3 滑块）
 - **全局窗口同步**：主窗口、PCL 全部弹窗/对话框（消息框、输入框、选择框、Markdown、验证服务器、登录框）以及外部“内存优化完成”弹窗全部同步当前浅/深模式、配色与液态玻璃风格
@@ -10,13 +12,14 @@
 - **多彩配色**：解锁 15 种主题配色（天空蓝/龙猫蓝/死机蓝/暮光紫/绯红/落日橙/琥珀金/青柠绿/翡翠绿/松石青/天青蓝/靛蓝/星云紫/品红/樱花粉），选择即生效并自动切换对应浅/深色模式
 - **解锁限制**：取消个性化限制与 Minecraft 下载限制
 - **联机大厅修复**：内置官方联机服务密钥兜底，恢复联机大厅公告、NAT 检测与创建/加入大厅
-- **意见反馈**：设置 → 个性化顶部提供意见反馈卡片，支持一键发送邮件或复制邮箱：**w18681823915@outlook.com**
+- **界面精简**：语言页移除国际化宣传横幅与相关按钮；软件更新页移除 Mirror 酱 CDK 行
+- **意见反馈**：已从设置 → 个性化移至设置 → 反馈 顶部，提供意见反馈卡片，支持一键发送邮件或复制邮箱：**w18681823915@outlook.com**
 
 ## 下载
 
 前往 [Releases](../../releases/latest) 下载：
 
-- `PCL2_CE_LiquidGlass_v1.0.1.zip`：解压后得到 `PCL2_CE` 文件夹，双击 `PCL2_CE_Release_x64.exe` 即可使用（与原版发布包相同的便携结构）
+- `PotatoCraftLauncher_v1.0.3.zip`：解压后得到 `PCL2_CE` 文件夹，双击 `PCL2_CE_Release_x64.exe` 即可使用（与原版发布包相同的便携结构，解压即用）
 
 详细说明见 [改版使用说明.md](改版使用说明.md)，截图见 [docs/screenshots](docs/screenshots)。
 
