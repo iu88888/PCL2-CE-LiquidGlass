@@ -1,10 +1,10 @@
 {
   "name": "Potato Craft Launcher",
   "version": {
-    "base": "2.15.1",
+    "base": "3.0",
     "upstream": "2.12.1",
     "suffix": "",
-    "code": 524
+    "code": 300
   },
   "licenses": [
     {
