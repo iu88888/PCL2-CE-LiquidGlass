@@ -3,7 +3,7 @@
 > 当前版本：**v3.0**。基于 [PCL Community Edition (PCL-CE)](https://github.com/PCL-Community/PCL-CE) 2.15.1 源码的二次开发改版，已更名为 **Potato Craft Launcher**，使用像素土豆图标，主程序文件名为 `PCL_64X.exe`，保留原版全部功能，新增以下特性（全部在程序本体源码级实现，不依赖外部工具）：
 
 - **Potato Craft Launcher 品牌**：窗口标题、关于页、程序元数据与任务栏名称改为 Potato Craft Launcher，图标替换为像素风土豆；程序文件名更改为 `PCL_64X.exe`；顶部移除 CE 徽标与「CE」字样
-- **更新源改为本仓库**：设置 → 软件更新 的「检查更新」改为查询 `iu88888/PCL2-CE-LiquidGlass` 的 GitHub Release，并在页面显示土豆图标与 Potato Craft Launcher 版本信息；不再被上游 PCL-CE 自动更新覆盖
+- **更新源改为本仓库**：设置 → 软件更新 的「检查更新」改为查询 `iu88888/Potato-Craft-Launcher` 的 GitHub Release，并在页面显示土豆图标与 Potato Craft Launcher 版本信息；不再被上游 PCL-CE 自动更新覆盖
 - **模组自动汉化**：扫描整合包内缺失中文的模组（`en_us`→`zh_cn`），支持本地汉化包补齐、Google 批量 + MyMemory 并发机翻、翻译缓存、一键导出汉化资源包并写入 `options.txt`
 - **液态玻璃**：完整窗口级亚克力模糊（DWM + 窗口级背景模糊），支持主题色同色系着色；`PCL\glass.json` 可配置，设置→个性化顶部提供液态玻璃卡片（3 开关 + 3 滑块）
 - **全局窗口同步**：主窗口、PCL 全部弹窗/对话框（消息框、输入框、选择框、Markdown、验证服务器、登录框）以及外部“内存优化完成”弹窗全部同步当前浅/深模式、配色与液态玻璃风格

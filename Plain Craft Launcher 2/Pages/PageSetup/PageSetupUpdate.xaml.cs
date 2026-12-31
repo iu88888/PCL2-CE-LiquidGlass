@@ -16,9 +16,9 @@ public partial class PageSetupUpdate
     public VersionDataModel updateInfo;
 
     // 更新检查来源：本改版自己的 GitHub 仓库
-    private const string PotatoRepo = "iu88888/PCL2-CE-LiquidGlass";
-    private const string PotatoReleasesUrl = "https://github.com/iu88888/PCL2-CE-LiquidGlass/releases";
-    private const string PotatoLatestApi = "https://api.github.com/repos/iu88888/PCL2-CE-LiquidGlass/releases/latest";
+    private const string PotatoRepo = "iu88888/Potato-Craft-Launcher";
+    private const string PotatoReleasesUrl = "https://github.com/iu88888/Potato-Craft-Launcher/releases";
+    private const string PotatoLatestApi = "https://api.github.com/repos/iu88888/Potato-Craft-Launcher/releases/latest";
     // 当前构建对应的 Release 标签；发布新版本时同步更新
     private const string PotatoCurrentTag = "v3.0";
     private string potatoReleaseUrl = PotatoReleasesUrl;
