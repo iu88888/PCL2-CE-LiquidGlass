@@ -16,24 +16,6 @@
                     </StackPanel>
                 </StackPanel>
             </local:MyCard>
-            <local:MyCard Title="{DynamicResource Setup.Feedback.Submit.Title}" x:Name="PanInfo">
-                <StackPanel Orientation="Vertical" Margin="20,40,18,22">
-                    <TextBlock
-                        Text="{DynamicResource Setup.Feedback.Submit.Description}"
-                        TextWrapping="Wrap" />
-                    <Grid Margin="0,15,0,0" Height="35">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="Button" />
-                        </Grid.ColumnDefinitions>
-                        <local:MyButton x:Name="BtnManageOpen" Grid.Column="0" MinWidth="140" Text="{DynamicResource Setup.Feedback.Submit.Open}"
-                                        Padding="13,0" Margin="0,0,20,0" HorizontalAlignment="Left"
-                                        ColorType="Highlight" Click="Feedback_Click" />
-                    </Grid>
-                </StackPanel>
-            </local:MyCard>
             <StackPanel x:Name="PanContent" Margin="0,15,0,0">
                 <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Processing}" Margin="0,0,0,15" x:Name="PanContentProcessing" CanSwap="True">
                     <StackPanel x:Name="PanListProcessing" Orientation="Vertical" Margin="20,36,18,18" />

@@ -72,7 +72,7 @@ public partial class PageSetupFeedback
 
     private void PageOtherFeedback_Loaded(object sender, RoutedEventArgs e)
     {
-        PageLoaderInit(Load, PanLoad, PanContent, PanInfo, Loader, _ => RefreshList());
+        PageLoaderInit(Load, PanLoad, PanContent, null, Loader, _ => RefreshList());
         // 重复加载部分
         PanBack.ScrollToHome();
         // 非重复加载部分

@@ -20,7 +20,7 @@ public partial class PageSetupUpdate
     private const string PotatoReleasesUrl = "https://github.com/iu88888/PCL2-CE-LiquidGlass/releases";
     private const string PotatoLatestApi = "https://api.github.com/repos/iu88888/PCL2-CE-LiquidGlass/releases/latest";
     // 当前构建对应的 Release 标签；发布新版本时同步更新
-    private const string PotatoCurrentTag = "v1.0.3";
+    private const string PotatoCurrentTag = "v1.0.4";
     private string potatoReleaseUrl = PotatoReleasesUrl;
     private string potatoReleaseBody = "";
 

@@ -18,7 +18,7 @@
             x:Name="PanMain"
             Margin="25,10"
             Grid.IsSharedSizeScope="True">
-            <local:MyCard Margin="0,15" Title="{DynamicResource Setup.About.Title}">
+            <local:MyCard Margin="0,15" Title="{DynamicResource Setup.About.Title}" Visibility="Collapsed">
                 <Grid Margin="21,40,21,16">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="45" />

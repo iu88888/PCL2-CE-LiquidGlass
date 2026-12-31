@@ -23,7 +23,6 @@ public partial class PageSetupLeft
         if (ItemUI.Checked && hide.SetupUi) isHiddenPage = true;
         if (ItemLauncherLanguage.Checked && hide.SetupLauncherLanguage) isHiddenPage = true;
         if (ItemLauncherMisc.Checked && hide.SetupLauncherMisc) isHiddenPage = true;
-        if (ItemAbout.Checked && hide.SetupAbout) isHiddenPage = true;
         if (ItemUpdate.Checked && hide.SetupUpdate) isHiddenPage = true;
         if (ItemFeedback.Checked && hide.SetupFeedback) isHiddenPage = true;
         if (ItemLog.Checked && hide.SetupLog) isHiddenPage = true;
@@ -53,8 +52,6 @@ public partial class PageSetupLeft
             ItemLauncherLanguage.SetChecked(true, false, false);
         else if (!hideCfg.SetupLauncherMisc) 
             ItemLauncherMisc.SetChecked(true, false, false);
-        else if (!hideCfg.SetupAbout) 
-            ItemAbout.SetChecked(true, false, false);   
         else if (!hideCfg.SetupUpdate) 
             ItemUpdate.SetChecked(true, false, false);
         else if (!hideCfg.SetupFeedback) 
@@ -220,8 +217,6 @@ public partial class PageSetupLeft
             pageID = FormMain.PageSubType.SetupLauncherLanguage;
         else if (!hideCfg.SetupLauncherMisc)
             pageID = FormMain.PageSubType.SetupLauncherMisc;
-        else if (!hideCfg.SetupAbout)
-            pageID = FormMain.PageSubType.SetupAbout;        
         else if (!hideCfg.SetupUpdate)
             pageID = FormMain.PageSubType.SetupUpdate;
         else if (!hideCfg.SetupFeedback)
