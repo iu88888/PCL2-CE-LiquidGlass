@@ -5,8 +5,7 @@
                    PanScroll="{Binding ElementName=PanBack}">
     <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
         <StackPanel x:Name="PanMain" Margin="25,25,25,25">
-            <!-- 意见反馈：从 设置→个性化 移动至 设置→反馈 页面顶部 -->
-            <local:MyCard Title="意见反馈" x:Name="CardFeedback" Margin="0,0,0,15">
+            <local:MyCard Title="意见反馈" x:Name="CardFeedback">
                 <StackPanel Margin="20,36,18,22">
                     <TextBlock TextWrapping="Wrap" Opacity="0.9" Text="使用中遇到问题、Bug 或有改进建议？欢迎通过邮件反馈，我们会尽快处理。" />
                     <TextBlock x:Name="LabFeedbackEmail" Text="w18681823915@outlook.com" FontSize="16" FontWeight="Bold" Margin="0,8,0,10" />
@@ -15,41 +14,6 @@
                         <local:MyButton x:Name="BtnFeedbackCopy" Text="复制邮箱" ColorType="Normal" Height="30" Padding="14,0" Margin="8,0,0,0" Click="BtnFeedbackCopy_Click" />
                     </StackPanel>
                 </StackPanel>
-            </local:MyCard>
-            <StackPanel x:Name="PanContent" Margin="0,15,0,0">
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Processing}" Margin="0,0,0,15" x:Name="PanContentProcessing" CanSwap="True">
-                    <StackPanel x:Name="PanListProcessing" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.WaitingProcess}" Margin="0,0,0,15" x:Name="PanContentWaitingProcess" CanSwap="True">
-                    <StackPanel x:Name="PanListWaitingProcess" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Waiting}" Margin="0,0,0,15" x:Name="PanContentWait" CanSwap="True">
-                    <StackPanel x:Name="PanListWait" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Paused}" Margin="0,0,0,15" x:Name="PanContentPause" CanSwap="True">
-                    <StackPanel x:Name="PanListPause" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.UpNext}" Margin="0,0,0,15" x:Name="PanContentUpnext" CanSwap="True">
-                    <StackPanel x:Name="PanListUpnext" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Completed}" Margin="0,0,0,15" x:Name="PanContentCompleted" CanSwap="True"
-                              IsSwapped="True">
-                    <StackPanel x:Name="PanListCompleted" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Declined}" Margin="0,0,0,15" x:Name="PanContentDecline" CanSwap="True" IsSwapped="True">
-                    <StackPanel x:Name="PanListDecline" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Ignored}" Margin="0,0,0,15" x:Name="PanContentIgnored" CanSwap="True" IsSwapped="True">
-                    <StackPanel x:Name="PanListIgnored" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-                <local:MyCard Title="{DynamicResource Setup.Feedback.Status.Duplicate}" Margin="0,0,0,15" x:Name="PanContentDuplicate" CanSwap="True" IsSwapped="True">
-                    <StackPanel x:Name="PanListDuplicate" Orientation="Vertical" Margin="20,36,18,18" />
-                </local:MyCard>
-            </StackPanel>
-            <local:MyCard HorizontalAlignment="Center" VerticalAlignment="Center" SnapsToDevicePixels="True"
-                          x:Name="PanLoad" UseAnimation="False" Margin="40,50">
-                <local:MyLoading Text="{DynamicResource Setup.Feedback.Loading}" Margin="20,20,20,17" x:Name="Load" HorizontalAlignment="Center"
-                                 VerticalAlignment="Center" />
             </local:MyCard>
         </StackPanel>
     </local:MyScrollViewer>
