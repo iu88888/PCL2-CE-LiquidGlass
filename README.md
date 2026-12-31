@@ -1,6 +1,6 @@
 # Potato Craft Launcher（PCL2 CE 2.15.1 液态玻璃改版）
 
-> 基于 [PCL Community Edition (PCL-CE)](https://github.com/PCL-Community/PCL-CE) 2.15.1 源码的二次开发改版，已更名为 **Potato Craft Launcher**，使用像素土豆图标，保留原版全部功能，新增以下特性（全部在程序本体源码级实现，不依赖外部工具）：
+> 当前版本：**v3.0**。基于 [PCL Community Edition (PCL-CE)](https://github.com/PCL-Community/PCL-CE) 2.15.1 源码的二次开发改版，已更名为 **Potato Craft Launcher**，使用像素土豆图标，主程序文件名为 `PCL_64X.exe`，保留原版全部功能，新增以下特性（全部在程序本体源码级实现，不依赖外部工具）：
 
 - **Potato Craft Launcher 品牌**：窗口标题、关于页、程序元数据与任务栏名称改为 Potato Craft Launcher，图标替换为像素风土豆；程序文件名更改为 `PCL_64X.exe`；顶部移除 CE 徽标与「CE」字样
 - **更新源改为本仓库**：设置 → 软件更新 的「检查更新」改为查询 `iu88888/PCL2-CE-LiquidGlass` 的 GitHub Release，并在页面显示土豆图标与 Potato Craft Launcher 版本信息；不再被上游 PCL-CE 自动更新覆盖
@@ -19,7 +19,7 @@
 
 前往 [Releases](../../releases/latest) 下载：
 
-- `PotatoCraftLauncher_v1.0.4.zip`：解压后得到 `PCL2_CE` 文件夹，双击 `PCL_64X.exe` 即可使用（与原版发布包相同的便携结构，解压即用）
+- `PotatoCraftLauncher_v3.0.zip`：解压后得到 `PCL2_CE` 文件夹，双击 `PCL_64X.exe` 即可使用（与原版发布包相同的便携结构，解压即用）
 
 详细说明见 [改版使用说明.md](改版使用说明.md)，截图见 [docs/screenshots](docs/screenshots)。
 
