@@ -478,7 +478,7 @@ public class ModSetup
     // 顶部栏
     public static void UiLogoType(int value)
     {
-        if (ThemeService.CurrentTheme == ColorTheme.HmclBlue) value = 4;
+        if (value == 4) value = 1; // 不显示 HMCL 标题标识，统一回退为默认标识
         switch (value)
         {
             case 0: // 无
